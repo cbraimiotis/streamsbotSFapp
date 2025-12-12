@@ -1,0 +1,2 @@
+C:\Users\ChristosBraimiotis\source\repos\streamsbotSFapp\bin\Release\streamsbotSFapp.config
+C:\Users\ChristosBraimiotis\source\repos\streamsbotSFapp\obj\x64\Release\streamsbotSFapp.sfproj.CoreCompileInputs.cache

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ServiceManifest Name="RecordingBotServicePkg"
+                 Version="1.0.2"
+                 xmlns="http://schemas.microsoft.com/2011/01/fabric"
+                 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ServiceTypes>
+    <!-- This is the name of your ServiceType. 
+         This name must match the string used in RegisterServiceAsync call in Program.cs. -->
+    <StatelessServiceType ServiceTypeName="RecordingBotServiceType" />
+  </ServiceTypes>
+
+  <!-- Code package is your service executable. -->
+  <CodePackage Name="Code" Version="1.0.2">
+    <EntryPoint>
+      <ExeHost>
+        <Program>ConsoleApp1.exe</Program>
+      </ExeHost>
+    </EntryPoint>
+  </CodePackage>
+
+  <!-- Config package is the contents of the Config directory under PackageRoot that contains an 
+       independently-updateable and versioned set of custom configuration settings for your service. -->
+  <ConfigPackage Name="Config" Version="1.0.0" />
+
+  <Resources>
+    <Endpoints>
+      <!-- Bot call control endpoint -->
+      <Endpoint Name="MediaControlEndpoint" Protocol="https" Port="9441" Type="Input" />
+    </Endpoints>
+  </Resources>
+</ServiceManifest>

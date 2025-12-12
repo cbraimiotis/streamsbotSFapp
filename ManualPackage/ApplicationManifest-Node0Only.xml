@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationManifest ApplicationTypeName="streamsbotSFappType"
+                     ApplicationTypeVersion="1.0.2"
+                     xmlns="http://schemas.microsoft.com/2011/01/fabric"
+                     xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Parameters>
+  </Parameters>
+  <ServiceManifestImport>
+    <ServiceManifestRef ServiceManifestName="RecordingBotServicePkg" ServiceManifestVersion="1.0.0" />
+    <ConfigOverrides />
+  </ServiceManifestImport>
+  <DefaultServices>
+    <Service Name="RecordingBotService" ServicePackageActivationMode="ExclusiveProcess">
+      <StatelessService ServiceTypeName="RecordingBotServiceType" InstanceCount="1">
+        <SingletonPartition />
+        <!-- Deploy ONLY to node 0 - UPDATE _Type467_0 with your actual node name -->
+        <PlacementConstraints>(NodeName==_Type467_0)</PlacementConstraints>
+      </StatelessService>
+    </Service>
+  </DefaultServices>
+</ApplicationManifest>
